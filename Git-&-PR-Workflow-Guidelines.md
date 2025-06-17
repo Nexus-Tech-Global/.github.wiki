@@ -1,0 +1,65 @@
+# Git Commit & Pull Request Guidelines
+
+These are the standard commit and PR conventions for all Nexus Tech Global chatbot repositories.
+
+---
+
+## 📂 Commit Message Format
+
+We follow the [Conventional Commits](https://www.conventionalcommits.org/) standard.
+
+### ✅ Format
+
+```
+type(SCOPE): short description
+```
+
+### 🔹 Examples
+
+```
+feat(CHAT-101): add greeting intent fallback
+fix(CHAT-118): handle webhook timeout errors
+chore(deps): upgrade LangChain version
+refactor(CHAT-89): simplify response reducer
+```
+
+### 🔹 Types
+
+* `feat`: New feature
+* `fix`: Bug fix
+* `chore`: Internal tooling, dependencies
+* `refactor`: Code change that doesn’t fix a bug or add a feature
+* `docs`: Documentation only
+* `test`: Adding or fixing tests
+
+### ❌ Don't
+
+* Do not include `Closes`, `Fixes`, or similar keywords in commit messages or PR titles. Read more about the [keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword).
+* Don’t write vague messages like `update` or `fix bug`
+
+---
+
+## 📋 Pull Request Guidelines
+
+Each pull request should map to a single issue, follow a consistent format, and include a clear summary.
+
+### 🔹 PR Title Format
+
+```
+CHAT-101: Implement greeting intent fallback
+```
+
+### 🔹 PR Body Format
+
+```markdown
+Closes #101
+
+### Summary
+- Implemented fallback response for empty greeting intents
+- Updated intent router to use default responses
+- Covered edge cases in unit tests
+```
+
+> ✅ Use Closes #issue only in PR descriptions targeting the main branch
+
+> ♻️ Use Refs #issue for partial work, intermediate PRs, or PRs targeting non-main branches
