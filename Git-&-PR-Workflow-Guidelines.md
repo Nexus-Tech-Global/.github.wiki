@@ -1,4 +1,4 @@
-These are the standard commit and PR conventions for all Nexus Tech Global chatbot repositories.
+These are the standard commit and PR conventions used across all Nexus Tech Global development repositories.
 
 ---
 
