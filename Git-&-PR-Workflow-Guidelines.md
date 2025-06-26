@@ -44,7 +44,7 @@ Each pull request should map to a single issue, follow a consistent format, and 
 ### 🔹 PR Title Format
 
 ```
-CHAT-101: Implement greeting intent fallback
+feat(CHAT-101): Implement greeting intent fallback
 ```
 
 ### 🔹 PR Body Format
