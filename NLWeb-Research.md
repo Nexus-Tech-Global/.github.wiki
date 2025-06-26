@@ -24,7 +24,7 @@ The processing of a user’s chat query proceeds through these main stages:
     - Optionally apply post‑processing (e.g., summarization or RAG) before returning.
 5. **Return results** to the client in structured format.
 
-![image.png](attachment:9deac574-b83a-48d2-afdb-1a63d18999c7:image.png)
+![image](https://github.com/user-attachments/assets/4d66b146-6cd5-47d1-a439-b12a135e828a)
 
 # 3. **Core Architecture**
 
