@@ -28,7 +28,7 @@ flowchart LR
         S3 -->|Extract Text| I[Ingestion Service]
         C4A -->|Extract Text| I
         I -->|3a\. Store Text/Notes| ES[(Elasticsearch)]
-        I -->|3b\. Store Embeddings| VDB[(Vector DB\nMilvus/Pinecone)]
+        I -->|3b\. Store Embeddings| VDB[(Vector DB<br>Milvus/Pinecone)]
     end
 
     subgraph ChatQueryFlow[Query & Response]
