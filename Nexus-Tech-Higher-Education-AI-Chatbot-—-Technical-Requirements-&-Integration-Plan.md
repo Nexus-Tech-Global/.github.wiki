@@ -97,4 +97,4 @@ Nexus Tech offers a multi-phase AI chatbot solution tailored for universities, s
 ## Contact
 
 **Nexus Tech Engineering Team**
-Email: [[dev@nexustechglobal.com](mailto:dev@nexustechglobal.com)](mailto:dev@nexustechglobal.com)
+Email: [dev@nexustechglobal.com](mailto:dev@nexustechglobal.com)
