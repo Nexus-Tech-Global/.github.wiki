@@ -61,3 +61,8 @@ Closes #101
 > ✅ Use Closes #issue only in PR descriptions targeting the main branch
 
 > ♻️ Use Refs #issue for partial work, intermediate PRs, or PRs targeting non-main branches
+
+### ✅ Commit & Push Rules
+- Each pull request must contain only one commit.
+- Always squash your commits locally before pushing.
+- Rebase your feature branch onto the latest version of the parent branch before pushing.
