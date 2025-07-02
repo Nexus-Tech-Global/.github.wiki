@@ -19,15 +19,16 @@ flowchart TD
 ## 2. Document Ingestion Flow
 ```mermaid
 flowchart TD
-    U[User] -->|1\. Upload Files| D[Dashboard UI]
-    D -->|2\. Submit to API| I[Ingestion Service]
-    I -->|3\. Extract & Clean| T[Text Parser]
-    T -->|4\. Chunk Documents| C[Text Splitter]
-    C -->|5a\. Generate Embeddings| E[Embedding Model]
-    C -->|5b\. Extract Metadata| M[Metadata Parser]
-    E -->|6\. Store Vectors| V[(Vector DB)]
-    M -->|7\. Index Data| ES[(Elasticsearch)]
+    U[User] -->|1\. Enter Domain Name| D[Dashboard UI]
+    D -->|2\. Submit to API| I[Crawl & Ingestion Service]
+    I -->|3\. Crawl Pages (BFS/DFS via crawl4AI)| C4AI[crawl4AI]
+    C4AI -->|4\. Fetch HTML Content| H[HTML Extractor]
+    H -->|5a\. Chunk HTML Text| S[Text Splitter]
+    H -->|5b\. Extract Metadata| M[Metadata Parser]
+    S -->|6\. Generate Embeddings| E[Embedding Model]
+    E -->|7\. Store Vectors| V[(Vector DB)]
+    M -->|8\. Index Data| ES[(Elasticsearch)]
 
     classDef node fill:#f5f5f5,stroke:#333,stroke-width:2px;
-    class U,D,I,T,C,E,M,V,ES node;
+    class U,D,I,C4AI,H,S,E,M,V,ES node;
 ```
