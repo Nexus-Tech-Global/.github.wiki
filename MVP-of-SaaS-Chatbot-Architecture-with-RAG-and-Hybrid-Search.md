@@ -21,7 +21,7 @@ flowchart TD
 flowchart TD
     U[User] -->|1\. Enter Domain Name| D[Dashboard UI]
     D -->|2\. Submit to API| I[Crawl & Ingestion Service]
-    I -->|3\. Crawl Pages (BFS/DFS via crawl4AI)| C4AI[crawl4AI]
+    I -->|3\. Crawl Pages BFS/DFS via crawl4AI| C4AI[crawl4AI]
     C4AI -->|4\. Fetch HTML Content| H[HTML Extractor]
     H -->|5a\. Chunk HTML Text| S[Text Splitter]
     H -->|5b\. Extract Metadata| M[Metadata Parser]
