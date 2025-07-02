@@ -1,3 +1,15 @@
+# MVP Project: Embeddable Website AI Assistant (Testing Phase)
+*A prototype chatbot for domain-specific Q&A, currently limited to pre-approved test sites like nexustechglobal.com.*
+
+## Key Constraints
+🚧 During MVP development, we can only test on websites where we have:
+
+1. **Direct HTML access** (e.g., our own nexustechglobal.com)
+
+2. **Admin credentials** to manually add the embed script
+
+*Future versions will support client self-service domain registration.*
+
 ## 1. Hybrid Search Flow
 User Story:
 *"As a prospective student, I want to ask questions like 'What are the CS faculty research areas?' and get instant answers instead of digging through department subpages."*
