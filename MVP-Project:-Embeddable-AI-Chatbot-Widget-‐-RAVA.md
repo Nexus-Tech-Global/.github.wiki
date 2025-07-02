@@ -1,4 +1,3 @@
-# MVP Project: Embeddable Website AI Assistant (Testing Phase)
 *A prototype chatbot for domain-specific Q&A, currently limited to pre-approved test sites like nexustechglobal.com.*
 
 ## Key Constraints
