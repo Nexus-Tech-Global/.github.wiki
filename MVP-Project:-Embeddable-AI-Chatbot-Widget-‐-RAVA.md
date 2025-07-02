@@ -9,7 +9,7 @@
 
 *Future versions will support client self-service domain registration with a simple script.*
 ```js
-<!-- Client just adds -->
+<!-- Client just adds this line to their website -->
 <script src="https://rava.nexustechglobal.com/embed.js?client_id=ABC123"></script>
 ```
 
