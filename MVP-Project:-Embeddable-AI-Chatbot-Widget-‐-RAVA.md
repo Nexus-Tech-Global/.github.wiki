@@ -7,7 +7,11 @@
 
 2. **Admin credentials** to manually add the embed script
 
-*Future versions will support client self-service domain registration.*
+*Future versions will support client self-service domain registration with a simple script.*
+```js
+<!-- Client just adds -->
+<script src="https://rava.nexustechglobal.com/embed.js?client_id=ABC123"></script>
+```
 
 ## 1. Hybrid Search Flow
 User Story:
