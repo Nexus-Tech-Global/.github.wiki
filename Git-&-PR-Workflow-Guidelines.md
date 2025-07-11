@@ -6,7 +6,7 @@ These are the standard commit and PR conventions used across all Nexus Tech Glob
 
 ## 📂 Commit Message Format
 
-We follow the [[Conventional Commits](https://www.conventionalcommits.org/)](https://www.conventionalcommits.org/) standard.
+We follow the [Conventional Commits](https://www.conventionalcommits.org/) standard.
 
 ### ✅ Format
 
@@ -34,7 +34,7 @@ refactor(CHAT-89): simplify response reducer
 
 ### ❌ Don't
 
-* Do not include `Closes`, `Fixes`, or similar [keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue-using-a-keyword) in commit messages or PR titles. Read more about the [keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue-using-a-keyword).
+* Do not include `Closes`, `Fixes`, or similar [keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) in commit messages or PR titles. Read more about the [keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword).
 * Don’t write vague messages like `update` or `fix bug`
 
 ---
