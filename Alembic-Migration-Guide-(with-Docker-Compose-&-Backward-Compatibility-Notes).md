@@ -6,26 +6,26 @@
 </blockquote>
 <p>Common commands:</p>
 <pre><code class="language-bash"># Create a new revision
-docker compose exec backend uvicorn alembic revision -m "add xyz column"
+docker compose exec &lt;your-container-name&gt; alembic revision -m "add xyz column"
 
 # Or auto-generate based on model changes (requires correct metadata)
-docker compose exec backend uvicorn alembic revision --autogenerate -m "add xyz column"
+docker compose exec &lt;your-container-name&gt; alembic revision --autogenerate -m "add xyz column"
 
 # Apply migrations
-docker compose exec backend uvicorn alembic upgrade head
+docker compose exec &lt;your-container-name&gt; alembic upgrade head
 
 # Roll back the last migration
-docker compose exec backend uvicorn alembic downgrade -1
+docker compose exec &lt;your-container-name&gt; alembic downgrade -1
 
 # View migration history
-docker compose exec backend uvicorn alembic history
+docker compose exec &lt;your-container-name&gt; alembic history
 </code></pre>
 <hr>
 <h2>2. Workflow for Creating and Applying Migrations</h2>
 <h3>Step-by-step process:</h3>
 <ol>
 <li>
-<p><strong>Make sure your models are up to date</strong> in your codebase.</p>
+<p><strong>Make sure your SQLModel models are up to date</strong> in your codebase.</p>
 </li>
 <li>
 <p>Ensure your Alembic <code inline="">env.py</code> includes:</p>
@@ -39,17 +39,20 @@ target_metadata = SQLModel.metadata
 <p>Run:</p>
 </li>
 </ol>
-<pre><code class="language-bash">docker compose exec backend uvicorn alembic revision --autogenerate -m "Your change message"
+<pre><code class="language-bash">docker compose exec &lt;your-container-name&gt; alembic revision --autogenerate -m "Your change message"
 </code></pre>
 <ol start="4">
 <li>
-<p><strong>Manually review the generated migration script:</strong></p>
+<p><strong>⚠️ Manually review the generated migration script before continuing:</strong></p>
 <ul>
 <li>
-<p>Pay attention to whether the new column is <strong>nullable</strong> or has a <strong>server_default</strong> value.</p>
+<p>Check if any new column is <strong>nullable</strong> or has a <strong>server_default</strong>.</p>
 </li>
 <li>
-<p>Adjust it to ensure compatibility if needed.</p>
+<p>Make adjustments to avoid introducing breaking changes.</p>
+</li>
+<li>
+<p>Never trust autogenerate blindly — <strong>manual review is mandatory</strong> to avoid unintended schema changes.</p>
 </li>
 </ul>
 </li>
@@ -57,7 +60,7 @@ target_metadata = SQLModel.metadata
 <p>Test locally:</p>
 </li>
 </ol>
-<pre><code class="language-bash">docker compose exec backend uvicorn alembic upgrade head
+<pre><code class="language-bash">docker compose exec &lt;your-container-name&gt; alembic upgrade head
 </code></pre>
 <ol start="6">
 <li>
@@ -71,7 +74,7 @@ target_metadata = SQLModel.metadata
 <blockquote>
 <p><strong>Other developers might still be working on the previous schema</strong>. If your migration adds a required field without a default value, their code will break once your PR is merged and the migration is applied.</p>
 </blockquote>
-<h3>✅ Safe patterns for adding fields to <code inline="">SQLModel</code>:</h3>
+<h3>✅ Safe pattern when adding fields to <code inline="">SQLModel</code>:</h3>
 <pre><code class="language-python">from typing import Optional
 from sqlmodel import SQLModel, Field
 
@@ -80,18 +83,18 @@ class User(SQLModel, table=True):
     name: str
     status: Optional[str] = Field(default="active")  # ✅ backward-compatible
 </code></pre>
-<h3>❌ Risky pattern (will break existing rows without the new column):</h3>
+<h3>❌ Risky pattern (not safe if others are still using the old schema):</h3>
 <pre><code class="language-python">class User(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     name: str
-    is_active: bool  # ❌ no default, not nullable → will fail if older code inserts a row
+    is_active: bool  # ❌ no default, not nullable → will break older insert logic
 </code></pre>
-<p>In the migration file:</p>
+<h3>Migration file example:</h3>
 <pre><code class="language-python"># ✅ Safe:
 op.add_column('user', sa.Column('status', sa.String(), nullable=False, server_default='active'))
 
 # ❌ Dangerous:
-op.add_column('user', sa.Column('is_active', sa.Boolean(), nullable=False))  # Will break if old data is missing
+op.add_column('user', sa.Column('is_active', sa.Boolean(), nullable=False))  # Breaks if old data is missing
 </code></pre>
 <hr>
 <h2>4. Best Practices Summary</h2>
@@ -99,31 +102,35 @@ op.add_column('user', sa.Column('is_active', sa.Boolean(), nullable=False))  # W
 Case | ✅ Recommended | ❌ Avoid
 -- | -- | --
 Add new fields | Use Optional[] + default or nullable=True | Required fields without default
-Migrations in PR | Notify reviewers, test locally | Merging silently without review
-Fields used in code | Make sure model defaults align with DB defaults | Default mismatch (e.g., Python default only)
-Breaking changes (removal) | Use phased deprecation | Dropping columns immediately
+Migrations in PR | Notify reviewers, test locally | Merging silently without warning
+Field definitions | Align model default with DB default | Python default only (no server default)
+Breaking schema changes | Phase out changes carefully | Dropping/modifying columns abruptly
+Use of --autogenerate | Always manually check output | Trusting autogenerated migration blindly
 
 
 <hr>
 <h3>🔁 TL;DR</h3>
 <ul>
 <li>
-<p>Treat database schema changes like API versioning.</p>
+<p>Treat database schema evolution like API versioning.</p>
 </li>
 <li>
-<p>Think in terms of <strong>backward compatibility</strong>, especially in a team environment.</p>
+<p><strong>Always manually review autogenerated Alembic revisions.</strong></p>
 </li>
 <li>
-<p>Favor <strong>nullable columns</strong> or <strong>server_default values</strong> when evolving models.</p>
+<p>Favor <strong>nullable fields</strong> or use <strong><code inline="">server_default</code></strong> when possible.</p>
 </li>
 <li>
-<p>Always <strong>coordinate</strong> when multiple people work on related database tables.</p>
+<p>Coordinate with teammates to avoid conflicting schema changes.</p>
+</li>
+<li>
+<p>Communicate clearly if your PR includes a migration file.</p>
 </li>
 </ul>
 <hr>
-<p>Would you like this as a markdown file to include in your repo (e.g., <code inline="">docs/db-migration-guide.md</code>)?</p></body></html><!--EndFragment-->
+<p>Let me know if you want me to generate this as a downloadable <code inline="">.md</code> file.</p></body></html><!--EndFragment-->
 </body>
-</html>Thanks for the clarification — here’s the **English version** of the internal wiki page, tailored for teams using **SQLModel**, **Alembic**, and **Docker Compose**, with clear notes on **backward compatibility**.
+</html>Absolutely — here’s the same markdown guide, updated to use a **generic placeholder container name** (`<your-container-name>`) instead of hardcoding `backend`:
 
 ---
 
@@ -146,19 +153,19 @@ Common commands:
 
 ```bash
 # Create a new revision
-docker compose exec backend uvicorn alembic revision -m "add xyz column"
+docker compose exec <your-container-name> alembic revision -m "add xyz column"
 
 # Or auto-generate based on model changes (requires correct metadata)
-docker compose exec backend uvicorn alembic revision --autogenerate -m "add xyz column"
+docker compose exec <your-container-name> alembic revision --autogenerate -m "add xyz column"
 
 # Apply migrations
-docker compose exec backend uvicorn alembic upgrade head
+docker compose exec <your-container-name> alembic upgrade head
 
 # Roll back the last migration
-docker compose exec backend uvicorn alembic downgrade -1
+docker compose exec <your-container-name> alembic downgrade -1
 
 # View migration history
-docker compose exec backend uvicorn alembic history
+docker compose exec <your-container-name> alembic history
 ```
 
 ---
@@ -167,7 +174,7 @@ docker compose exec backend uvicorn alembic history
 
 ### Step-by-step process:
 
-1. **Make sure your models are up to date** in your codebase.
+1. **Make sure your SQLModel models are up to date** in your codebase.
 
 2. Ensure your Alembic `env.py` includes:
 
@@ -179,18 +186,19 @@ target_metadata = SQLModel.metadata
 3. Run:
 
 ```bash
-docker compose exec backend uvicorn alembic revision --autogenerate -m "Your change message"
+docker compose exec <your-container-name> alembic revision --autogenerate -m "Your change message"
 ```
 
-4. **Manually review the generated migration script:**
+4. **⚠️ Manually review the generated migration script before continuing:**
 
-   * Pay attention to whether the new column is **nullable** or has a **server\_default** value.
-   * Adjust it to ensure compatibility if needed.
+   * Check if any new column is **nullable** or has a **server\_default**.
+   * Make adjustments to avoid introducing breaking changes.
+   * Never trust autogenerate blindly — **manual review is mandatory** to avoid unintended schema changes.
 
 5. Test locally:
 
 ```bash
-docker compose exec backend uvicorn alembic upgrade head
+docker compose exec <your-container-name> alembic upgrade head
 ```
 
 6. Commit the migration with a clear message.
@@ -204,7 +212,7 @@ When adding new columns or modifying tables, remember:
 
 > **Other developers might still be working on the previous schema**. If your migration adds a required field without a default value, their code will break once your PR is merged and the migration is applied.
 
-### ✅ Safe patterns for adding fields to `SQLModel`:
+### ✅ Safe pattern when adding fields to `SQLModel`:
 
 ```python
 from typing import Optional
@@ -216,41 +224,47 @@ class User(SQLModel, table=True):
     status: Optional[str] = Field(default="active")  # ✅ backward-compatible
 ```
 
-### ❌ Risky pattern (will break existing rows without the new column):
+### ❌ Risky pattern (not safe if others are still using the old schema):
 
 ```python
 class User(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     name: str
-    is_active: bool  # ❌ no default, not nullable → will fail if older code inserts a row
+    is_active: bool  # ❌ no default, not nullable → will break older insert logic
 ```
 
-In the migration file:
+### Migration file example:
 
 ```python
 # ✅ Safe:
 op.add_column('user', sa.Column('status', sa.String(), nullable=False, server_default='active'))
 
 # ❌ Dangerous:
-op.add_column('user', sa.Column('is_active', sa.Boolean(), nullable=False))  # Will break if old data is missing
+op.add_column('user', sa.Column('is_active', sa.Boolean(), nullable=False))  # Breaks if old data is missing
 ```
 
 ---
 
 ## 4. Best Practices Summary
 
-| Case                       | ✅ Recommended                                   | ❌ Avoid                                      |
-| -------------------------- | ----------------------------------------------- | -------------------------------------------- |
-| Add new fields             | Use `Optional[]` + `default` or `nullable=True` | Required fields without default              |
-| Migrations in PR           | Notify reviewers, test locally                  | Merging silently without review              |
-| Fields used in code        | Make sure model defaults align with DB defaults | Default mismatch (e.g., Python default only) |
-| Breaking changes (removal) | Use phased deprecation                          | Dropping columns immediately                 |
+| Case                    | ✅ Recommended                                   | ❌ Avoid                                  |
+| ----------------------- | ----------------------------------------------- | ---------------------------------------- |
+| Add new fields          | Use `Optional[]` + `default` or `nullable=True` | Required fields without default          |
+| Migrations in PR        | Notify reviewers, test locally                  | Merging silently without warning         |
+| Field definitions       | Align model default with DB default             | Python default only (no server default)  |
+| Breaking schema changes | Phase out changes carefully                     | Dropping/modifying columns abruptly      |
+| Use of `--autogenerate` | Always **manually check output**                | Trusting autogenerated migration blindly |
 
 ---
 
 ### 🔁 TL;DR
 
-* Treat database schema changes like API versioning.
-* Think in terms of **backward compatibility**, especially in a team environment.
-* Favor **nullable columns** or **server\_default values** when evolving models.
-* Always **coordinate** when multiple people work on related database tables.
+* Treat database schema evolution like API versioning.
+* **Always manually review autogenerated Alembic revisions.**
+* Favor **nullable fields** or use **`server_default`** when possible.
+* Coordinate with teammates to avoid conflicting schema changes.
+* Communicate clearly if your PR includes a migration file.
+
+---
+
+Let me know if you want me to generate this as a downloadable `.md` file.
