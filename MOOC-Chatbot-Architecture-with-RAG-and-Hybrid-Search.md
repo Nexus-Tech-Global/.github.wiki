@@ -62,7 +62,7 @@ flowchart LR
 
 ## Brief Explanation
 
-This SaaS Chatbot is designed for institutions (such as universities) and their end-users (such as students). Here’s how it works, step by step:
+This MOOC Chatbot is designed for institutions (such as universities) and their end-users (such as students). Here’s how it works, step by step:
 
 ### 1. Single Sign‑On (SSO) Login
 
@@ -70,7 +70,7 @@ The Chat Widget is embedded in the Client’s site or portal. When a student or 
 
 ### 2. User Context Verified
 
-The Chat Widget sends a JWT (JSON Web Token) to the SaaS backend. The backend validates this token with the Client’s SSO service, confirming the user’s identity and extracting the necessary information (such as user ID and client ID).
+The Chat Widget sends a JWT (JSON Web Token) to the backend. The backend validates this token with the Client’s SSO service, confirming the user’s identity and extracting the necessary information (such as user ID and client ID).
 
 ### 3. Client and User Data Ingestion
 
