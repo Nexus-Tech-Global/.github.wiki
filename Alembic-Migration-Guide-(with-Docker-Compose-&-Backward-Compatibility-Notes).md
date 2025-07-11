@@ -1,21 +1,5 @@
 <html>
 <body>
-<h2>🧩 Table of Contents</h2>
-<ol>
-<li>
-<p><a href="https://chatgpt.com/c/68707719-f110-8003-9541-8feed3f7249f#1-running-alembic-with-docker-compose">Running Alembic with Docker Compose</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/68707719-f110-8003-9541-8feed3f7249f#2-workflow-for-creating-and-applying-migrations">Workflow for Creating and Applying Migrations</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/68707719-f110-8003-9541-8feed3f7249f#3-ensuring-backward-compatibility-when-modifying-sqlmodel">Ensuring Backward Compatibility When Modifying SQLModel</a></p>
-</li>
-<li>
-<p><a href="https://chatgpt.com/c/68707719-f110-8003-9541-8feed3f7249f#4-best-practices-summary">Best Practices Summary</a></p>
-</li>
-</ol>
-<hr>
 <h2>1. Running Alembic with Docker Compose</h2>
 <blockquote>
 <p>SQLModel is built on top of SQLAlchemy, so Alembic will work — just make sure <code inline="">SQLModel.metadata</code> is used for autogeneration.</p>
