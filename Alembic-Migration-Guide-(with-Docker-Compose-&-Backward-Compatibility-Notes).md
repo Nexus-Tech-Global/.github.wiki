@@ -264,7 +264,3 @@ op.add_column('user', sa.Column('is_active', sa.Boolean(), nullable=False))  # B
 * Favor **nullable fields** or use **`server_default`** when possible.
 * Coordinate with teammates to avoid conflicting schema changes.
 * Communicate clearly if your PR includes a migration file.
-
----
-
-Let me know if you want me to generate this as a downloadable `.md` file.
