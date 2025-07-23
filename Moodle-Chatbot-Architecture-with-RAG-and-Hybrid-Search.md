@@ -1,6 +1,5 @@
 ```mermaid
 ---
-title: SaaS Chatbot Architecture with RAG and Hybrid Search
 config:
   theme: default
   layout: dagre
@@ -42,13 +41,6 @@ flowchart LR
         G -->|9\. Final Answer| E
         E -->|10\. Save Response| CM
         E -->|11\. Return Answer| B
-    end
-
-    subgraph Postgres[PostgreSQL]
-        CLIENTS[clients]
-        USERS[users]
-        CHAT_SESSIONS[chat_sessions]
-        CHAT_MESSAGES[chat_messages]
     end
 
     classDef search fill:#f0f7ff,stroke:#1e88e5;
